@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "α=2 and x=±1 are included. At x=−1 the inequality is equality. At α=2 only the first lag can contribute, so Q is constant. For i<j≤n, each denominator factor 1−α−n+i is at most −α, and j! is positive.",
+      "clause": "terminating-hypergeometric-coefficients",
+      "conclusion": "For each allowed n and α, Q evaluated at −1 is at most Q evaluated at every x in [−1,1], and −1 belongs to that interval.",
+      "definitions": "The three evaluations of Mathlib's ascending Pochhammer polynomials and the real cast of j! give the terminating coefficients in (1.1).",
+      "dependencies": "The frozen target uses Mathlib real arithmetic, ascending Pochhammer polynomials, finite sums and second-kind Chebyshev polynomials. The fixed TrureTuring theorem odd_endpoint_minimum_67_to_71 uses these same definitions and treats all three degrees.",
+      "hypotheses": "The degree n is one of 67, 69 and 71. Both α and x are real. The hypotheses are 1 < α ≤ 2 and −1 ≤ x ≤ 1.",
+      "nonvacuity": "Each of the three degrees admits, for example, α=3/2 and x=0, and each has the full α and x intervals.",
+      "quantifiers": "The degree n is one of 67, 69 and 71. Both α and x are real. The hypotheses are 1 < α ≤ 2 and −1 ≤ x ≤ 1.",
+      "scope_and_credit": "J. A. D. Miuran Dencil posed the all-odd-degree conjecture in arXiv:2612.04540v1 on 2 December 2026, §24, p. 42. Theorem 23.1 establishes endpoint minimality at the single threshold parameter. The TrureTuring declaration at f7dd4bf063b4a6460155178b45e0a74951cffd26 supplies the full two intervals for the selected three degrees. The following paragraph of §24 asks separately about coefficients of Cₙ.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "α=2 and x=±1 are included. At x=−1 the inequality is equality. At α=2 only the first lag can contribute, so Q is constant. For i<j≤n, each denominator factor 1−α−n+i is at most −α, and j! is positive.",
+      "clause": "negative-lag-correlation",
+      "conclusion": "For each allowed n and α, Q evaluated at −1 is at most Q evaluated at every x in [−1,1], and −1 belongs to that interval.",
+      "definitions": "Finset.range (n − k) shifted by one enumerates j=1 through n−k, with lag k and negation. The products use the coefficients of P−1.",
+      "dependencies": "The frozen target uses Mathlib real arithmetic, ascending Pochhammer polynomials, finite sums and second-kind Chebyshev polynomials. The fixed TrureTuring theorem odd_endpoint_minimum_67_to_71 uses these same definitions and treats all three degrees.",
+      "hypotheses": "The degree n is one of 67, 69 and 71. Both α and x are real. The hypotheses are 1 < α ≤ 2 and −1 ≤ x ≤ 1.",
+      "nonvacuity": "Each of the three degrees admits, for example, α=3/2 and x=0, and each has the full α and x intervals.",
+      "quantifiers": "The degree n is one of 67, 69 and 71. Both α and x are real. The hypotheses are 1 < α ≤ 2 and −1 ≤ x ≤ 1.",
+      "scope_and_credit": "J. A. D. Miuran Dencil posed the all-odd-degree conjecture in arXiv:2612.04540v1 on 2 December 2026, §24, p. 42. Theorem 23.1 establishes endpoint minimality at the single threshold parameter. The TrureTuring declaration at f7dd4bf063b4a6460155178b45e0a74951cffd26 supplies the full two intervals for the selected three degrees. The following paragraph of §24 asks separately about coefficients of Cₙ.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "α=2 and x=±1 are included. At x=−1 the inequality is equality. At α=2 only the first lag can contribute, so Q is constant. For i<j≤n, each denominator factor 1−α−n+i is at most −α, and j! is positive.",
+      "clause": "chebyshev-sign-polynomial",
+      "conclusion": "For each allowed n and α, Q evaluated at −1 is at most Q evaluated at every x in [−1,1], and −1 belongs to that interval.",
+      "definitions": "The index k runs from 0 to n−2. Its contribution uses lag k+1 as the multiplier and correlation index, and Chebyshev.U at index k. Evaluation of the polynomial gives the continuous endpoint values.",
+      "dependencies": "The frozen target uses Mathlib real arithmetic, ascending Pochhammer polynomials, finite sums and second-kind Chebyshev polynomials. The fixed TrureTuring theorem odd_endpoint_minimum_67_to_71 uses these same definitions and treats all three degrees.",
+      "hypotheses": "The degree n is one of 67, 69 and 71. Both α and x are real. The hypotheses are 1 < α ≤ 2 and −1 ≤ x ≤ 1.",
+      "nonvacuity": "Each of the three degrees admits, for example, α=3/2 and x=0, and each has the full α and x intervals.",
+      "quantifiers": "The degree n is one of 67, 69 and 71. Both α and x are real. The hypotheses are 1 < α ≤ 2 and −1 ≤ x ≤ 1.",
+      "scope_and_credit": "J. A. D. Miuran Dencil posed the all-odd-degree conjecture in arXiv:2612.04540v1 on 2 December 2026, §24, p. 42. Theorem 23.1 establishes endpoint minimality at the single threshold parameter. The TrureTuring declaration at f7dd4bf063b4a6460155178b45e0a74951cffd26 supplies the full two intervals for the selected three degrees. The following paragraph of §24 asks separately about coefficients of Cₙ.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "α=2 and x=±1 are included. At x=−1 the inequality is equality. At α=2 only the first lag can contribute, so Q is constant. For i<j≤n, each denominator factor 1−α−n+i is at most −α, and j! is positive.",
+      "clause": "endpoint-minimum-three-degrees",
+      "conclusion": "For each allowed n and α, Q evaluated at −1 is at most Q evaluated at every x in [−1,1], and −1 belongs to that interval.",
+      "definitions": "The finite disjunction is exactly the odd natural numbers from 67 through 71. The displayed weak inequality is written with its smaller side on the left.",
+      "dependencies": "The frozen target uses Mathlib real arithmetic, ascending Pochhammer polynomials, finite sums and second-kind Chebyshev polynomials. The fixed TrureTuring theorem odd_endpoint_minimum_67_to_71 uses these same definitions and treats all three degrees.",
+      "hypotheses": "The degree n is one of 67, 69 and 71. Both α and x are real. The hypotheses are 1 < α ≤ 2 and −1 ≤ x ≤ 1.",
+      "nonvacuity": "Each of the three degrees admits, for example, α=3/2 and x=0, and each has the full α and x intervals.",
+      "quantifiers": "The degree n is one of 67, 69 and 71. Both α and x are real. The hypotheses are 1 < α ≤ 2 and −1 ≤ x ≤ 1.",
+      "scope_and_credit": "J. A. D. Miuran Dencil posed the all-odd-degree conjecture in arXiv:2612.04540v1 on 2 December 2026, §24, p. 42. Theorem 23.1 establishes endpoint minimality at the single threshold parameter. The TrureTuring declaration at f7dd4bf063b4a6460155178b45e0a74951cffd26 supplies the full two intervals for the selected three degrees. The following paragraph of §24 asks separately about coefficients of Cₙ.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "79c410f4128e69715b683fbdb86484a4559c2b8433ca6903f7dd0f971a33ec69",
+  "repository": "lean4human/L4H-20261208-155945-48EA-DencilOddEndpointMinimum67To71",
+  "reviewer_operation": "site-review-GCmwywT7wK8fZRBanTZAuFMSRnLojZyo0JsOO4MEKbs",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The two frozen manuscript copies agree with the published English content and the bilingual publication gives the same formula and intervals. Formula (1.1) and the definitions in §§5, 14 and 19 trace each symbol in Conjecture 24.1 to the matching Lean term. The explicit degree restriction retains every condition and endpoint of the conjecture at degrees 67, 69 and 71. The general conjecture and the coefficient question have separate catalog records.",
+  "source_digest": "cf5aac1e57d53f9cfc5bd9bc6d9cc4ffa47bb78926a0140b180cddea5cd6fcde",
+  "target_id": "proposition"
+}
