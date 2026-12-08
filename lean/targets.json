@@ -9,5 +9,33 @@
   "harness_revision": "abebdce16014650a62b105edfc9566425543bd7f",
   "repository": "lean4human/L4H-20261208-155945-48EA-DencilOddEndpointMinimum67To71",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For each $n\\in\\{67,69,71\\}$ and each real $1<\\alpha\\le 2$, does Dencil’s sign polynomial $Q_{\\alpha,n}$ attain its minimum over $[-1,1]$ at $-1$? Equivalently, show that\n$$\nQ_{\\alpha,n}(-1)\\le Q_{\\alpha,n}(x)\\qquad\\text{for every real }x\\in[-1,1].\n$$\nConjecture 24.1 in the source asserts the same inequality for every odd integer $n\\ge 3$. The present restriction keeps the full parameter and comparison intervals.",
+          "title": "Dencil’s Conjecture 24.1 on the Odd-Degree Endpoint Minimum in Degrees 67, 69 and 71",
+          "value": "The bound determines the minimum value across the whole comparison interval at each parameter, including parameters on either side of the mapping threshold. The three degrees give cases of the general odd-degree conjecture."
+        },
+        "zh": {
+          "statement": "对每个 $n\\in\\{67,69,71\\}$ 以及每个满足 $1<\\alpha\\le 2$ 的实数 $\\alpha$，Dencil 的符号多项式 $Q_{\\alpha,n}$ 是否在 $-1$ 处取得它在 $[-1,1]$ 上的最小值？等价地，证明\n$$\nQ_{\\alpha,n}(-1)\\le Q_{\\alpha,n}(x)\\qquad\\text{对每个实数 }x\\in[-1,1].\n$$\n原文猜想 24.1 对所有奇整数 $n\\ge 3$ 提出同一不等式。本题保留参数和比较变量的完整区间。",
+          "title": "Dencil 猜想 24.1 的 67、69、71 次情形：奇数次符号多项式的端点最小性",
+          "value": "该界在每个固定参数下确定比较区间上的最小值，涵盖映射阈值两侧的参数。这三个次数给出了全体奇数次猜想中的三个情形。"
+        }
+      },
+      "source": {
+        "authors": [
+          "J. A. D. Miuran Dencil"
+        ],
+        "locator": "§24, Conjecture 24.1 (Odd-degree endpoint minimum), p. 42, restricted to n = 67, 69 or 71. See §1.4, equation (1.1), and §§5 and 19 for the coefficients and sign polynomial.",
+        "path": "README.md",
+        "prior_credit": "Dencil posed the all-odd-degree conjecture in §24. His Theorem 23.1 proves endpoint contact at the threshold for each odd degree. TrureTuring proves the full comparison for degrees 67, 69 and 71 using exact interval certificates in D5.S3.Analytic.Polynomial.DencilEndpointMinimum.odd_endpoint_minimum_67_to_71 at revision f7dd4bf063b4a6460155178b45e0a74951cffd26.",
+        "revision": "fa3fd10c49e82d9ab26cf463606ec47544da3a67",
+        "sha256": "cf5aac1e57d53f9cfc5bd9bc6d9cc4ffa47bb78926a0140b180cddea5cd6fcde"
+      },
+      "state": "preparing",
+      "target_digest": "767c709ae911fc594a9eb11c90c8938b4bf405fe20946cd752e0f16bba552d9d"
+    }
+  }
 }
