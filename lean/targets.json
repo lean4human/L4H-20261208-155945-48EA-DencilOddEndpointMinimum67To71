@@ -24,6 +24,30 @@
           "value": "该界在每个固定参数下确定比较区间上的最小值，涵盖映射阈值两侧的参数。这三个次数给出了全体奇数次猜想中的三个情形。"
         }
       },
+      "review": {
+        "boundary_cases": "α=2 and x=±1 are included. At x=−1 the inequality is equality. At α=2 only the first lag can contribute, so Q is constant. For i<j≤n, each denominator factor 1−α−n+i is at most −α, and j! is positive.",
+        "correspondence": {
+          "conclusion": "For each allowed n and α, Q evaluated at −1 is at most Q evaluated at every x in [−1,1], and −1 belongs to that interval.",
+          "correspondence": "The two zero-based sums start at positive coefficient index j+1 and positive lag k+1. The Chebyshev index is one below that lag. For each selected degree, the frozen target retains the full parameter and comparison intervals from the source.",
+          "definitions": "Equation (1.1) and §§5, 14 and 19 give c_j, the negative lag correlations and Q.",
+          "hypotheses": "The degree n is one of 67, 69 and 71. Both α and x are real. The hypotheses are 1 < α ≤ 2 and −1 ≤ x ≤ 1.",
+          "reviewer": "site-review-GCmwywT7wK8fZRBanTZAuFMSRnLojZyo0JsOO4MEKbs",
+          "scope": "J. A. D. Miuran Dencil posed the all-odd-degree conjecture in arXiv:2612.04540v1 on 2 December 2026, §24, p. 42. Theorem 23.1 establishes endpoint minimality at the single threshold parameter. The TrureTuring declaration at f7dd4bf063b4a6460155178b45e0a74951cffd26 supplies the full two intervals for the selected three degrees. The following paragraph of §24 asks separately about coefficients of Cₙ.",
+          "source_statement": "arXiv:2612.04540v1, §24, Conjecture 24.1, PDF and printed p. 42, degrees 67, 69 and 71."
+        },
+        "dependencies": "The frozen target uses Mathlib real arithmetic, ascending Pochhammer polynomials, finite sums and second-kind Chebyshev polynomials. The fixed TrureTuring theorem odd_endpoint_minimum_67_to_71 uses these same definitions and treats all three degrees.",
+        "domains": "The degree n is one of 67, 69 and 71. Both α and x are real. The hypotheses are 1 < α ≤ 2 and −1 ≤ x ≤ 1.",
+        "evidence": {
+          "audit_sha256": "eaf42d6dcb7686865a63e73f0279cdb93f20fed46a41ee23de8525bedaf97779",
+          "owner_pull_request": 1,
+          "proposal_sha256": "79c410f4128e69715b683fbdb86484a4559c2b8433ca6903f7dd0f971a33ec69"
+        },
+        "nonvacuity": "Each of the three degrees admits, for example, α=3/2 and x=0, and each has the full α and x intervals.",
+        "preparer": "site-publication-fa3fd10c49e82d9ab26cf463606ec47544da3a67",
+        "reviewer": "site-review-GCmwywT7wK8fZRBanTZAuFMSRnLojZyo0JsOO4MEKbs",
+        "source_sha256": "cf5aac1e57d53f9cfc5bd9bc6d9cc4ffa47bb78926a0140b180cddea5cd6fcde",
+        "target_digest": "767c709ae911fc594a9eb11c90c8938b4bf405fe20946cd752e0f16bba552d9d"
+      },
       "source": {
         "authors": [
           "J. A. D. Miuran Dencil"
@@ -34,7 +58,7 @@
         "revision": "fa3fd10c49e82d9ab26cf463606ec47544da3a67",
         "sha256": "cf5aac1e57d53f9cfc5bd9bc6d9cc4ffa47bb78926a0140b180cddea5cd6fcde"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "767c709ae911fc594a9eb11c90c8938b4bf405fe20946cd752e0f16bba552d9d"
     }
   }
