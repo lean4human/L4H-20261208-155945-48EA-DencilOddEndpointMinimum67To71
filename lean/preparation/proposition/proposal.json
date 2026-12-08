@@ -1,0 +1,93 @@
+{
+  "clauses": [
+    {
+      "excerpt": "c_j=\\frac{(-\\alpha)_j(-n)_j}{(1-\\alpha-n)_j\\,j!}\\quad(0\\le j\\le n),",
+      "id": "terminating-hypergeometric-coefficients",
+      "lean_fragment": "  (ascPochhammer ℝ j).eval (-α) * (ascPochhammer ℝ j).eval (-(n : ℝ)) /\n    ((ascPochhammer ℝ j).eval (1 - α - n) * (j.factorial : ℝ))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\beta_k=-\\sum_{j=1}^{n-k}c_jc_{j+k},",
+      "id": "negative-lag-correlation",
+      "lean_fragment": "  -(∑ j ∈ range (n - k), Dencil67To71.coeff α n (j + 1) *\n    Dencil67To71.coeff α n (j + 1 + k))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Q_{\\alpha,n}(x)=\\sum_{k=1}^{n-1} k\\beta_k U_{k-1}(x).",
+      "id": "chebyshev-sign-polynomial",
+      "lean_fragment": "  ∑ k ∈ range (n - 1),\n    C (((k : ℝ) + 1) * Dencil67To71.beta α n (k + 1)) * Polynomial.Chebyshev.U ℝ (k : ℤ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each $n\\in\\{67,69,71\\}$ and each real $1<\\alpha\\le 2$, does Dencil’s sign polynomial $Q_{\\alpha,n}$ attain its minimum over $[-1,1]$ at $-1$? Equivalently, show that\n$$\nQ_{\\alpha,n}(-1)\\le Q_{\\alpha,n}(x)\\qquad\\text{for every real }x\\in[-1,1].\n$$",
+      "id": "endpoint-minimum-three-degrees",
+      "lean_fragment": "  ∀ (n : ℕ) (α x : ℝ), (n = 67 ∨ n = 69 ∨ n = 71) →\n    1 < α → α ≤ 2 → -1 ≤ x → x ≤ 1 →\n    (Dencil67To71.signPolynomial α n).eval (-1) ≤ (Dencil67To71.signPolynomial α n).eval x",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-fa3fd10c49e82d9ab26cf463606ec47544da3a67",
+  "reading": {
+    "en": {
+      "contribution": "The target specializes Conjecture 24.1 to degrees 67, 69 and 71 with the original real parameter and comparison intervals.",
+      "credit": "J. A. D. Miuran Dencil posed the all-odd-degree conjecture in arXiv:2612.04540v1 on 2 December 2026, §24, p. 42. Theorem 23.1 establishes endpoint minimality at the single threshold parameter. The TrureTuring declaration at f7dd4bf063b4a6460155178b45e0a74951cffd26 supplies the full two intervals for the selected three degrees. The following paragraph of §24 asks separately about coefficients of Cₙ.",
+      "motivation": "The endpoint comparison gives the minimum value for every permitted parameter in each of the three odd degrees.",
+      "statement": "For each $n\\in\\{67,69,71\\}$ and each real $1<\\alpha\\le 2$, does Dencil’s sign polynomial $Q_{\\alpha,n}$ attain its minimum over $[-1,1]$ at $-1$? Equivalently, show that\n$$\nQ_{\\alpha,n}(-1)\\le Q_{\\alpha,n}(x)\\qquad\\text{for every real }x\\in[-1,1].\n$$\nConjecture 24.1 in the source asserts the same inequality for every odd integer $n\\ge 3$. The present restriction keeps the full parameter and comparison intervals.",
+      "title": "Dencil’s Conjecture 24.1 on the Odd-Degree Endpoint Minimum in Degrees 67, 69 and 71"
+    },
+    "zh": {
+      "contribution": "题面取猜想 24.1 的 67、69、71 次情形，保留原文的实参数区间和比较区间。",
+      "credit": "J. A. D. Miuran Dencil 于 2026 年 12 月 2 日在 arXiv:2612.04540v1 第 24 节第 42 页提出全奇数次猜想。原文定理 23.1 证明阈值参数处的端点最小性。TrureTuring 固定声明 odd_endpoint_minimum_67_to_71 证明这三个次数在完整参数区间与比较区间上的结论。",
+      "motivation": "端点比较给出这三个奇数次数在每个允许参数下的区间最小值。",
+      "statement": "对每个 $n\\in\\{67,69,71\\}$ 以及每个满足 $1<\\alpha\\le 2$ 的实数 $\\alpha$，Dencil 的符号多项式 $Q_{\\alpha,n}$ 是否在 $-1$ 处取得它在 $[-1,1]$ 上的最小值？等价地，证明\n$$\nQ_{\\alpha,n}(-1)\\le Q_{\\alpha,n}(x)\\qquad\\text{对每个实数 }x\\in[-1,1].\n$$\n原文猜想 24.1 对所有奇整数 $n\\ge 3$ 提出同一不等式。本题保留参数和比较变量的完整区间。",
+      "title": "Dencil 猜想 24.1 的 67、69、71 次情形：奇数次符号多项式的端点最小性"
+    }
+  },
+  "repository": "lean4human/L4H-20261208-155945-48EA-DencilOddEndpointMinimum67To71",
+  "review_scope": {
+    "boundary_cases": "α=2 and x=±1 are included. At x=−1 the inequality is equality. At α=2 only the first lag can contribute, so Q is constant. For i<j≤n, each denominator factor 1−α−n+i is at most −α, and j! is positive.",
+    "correspondence": {
+      "conclusion": "For each allowed n and α, Q evaluated at −1 is at most Q evaluated at every x in [−1,1], and −1 belongs to that interval.",
+      "correspondence": "The two zero-based sums start at positive coefficient index j+1 and positive lag k+1. The Chebyshev index is one below that lag. For each selected degree, the frozen target retains the full parameter and comparison intervals from the source.",
+      "definitions": "Equation (1.1) and §§5, 14 and 19 give c_j, the negative lag correlations and Q.",
+      "hypotheses": "The degree n is one of 67, 69 and 71. Both α and x are real. The hypotheses are 1 < α ≤ 2 and −1 ≤ x ≤ 1.",
+      "reviewer": "site-review-GCmwywT7wK8fZRBanTZAuFMSRnLojZyo0JsOO4MEKbs",
+      "scope": "J. A. D. Miuran Dencil posed the all-odd-degree conjecture in arXiv:2612.04540v1 on 2 December 2026, §24, p. 42. Theorem 23.1 establishes endpoint minimality at the single threshold parameter. The TrureTuring declaration at f7dd4bf063b4a6460155178b45e0a74951cffd26 supplies the full two intervals for the selected three degrees. The following paragraph of §24 asks separately about coefficients of Cₙ.",
+      "source_statement": "arXiv:2612.04540v1, §24, Conjecture 24.1, PDF and printed p. 42, degrees 67, 69 and 71."
+    },
+    "dependencies": "The frozen target uses Mathlib real arithmetic, ascending Pochhammer polynomials, finite sums and second-kind Chebyshev polynomials. The fixed TrureTuring theorem odd_endpoint_minimum_67_to_71 uses these same definitions and treats all three degrees.",
+    "domains": "The degree n is one of 67, 69 and 71. Both α and x are real. The hypotheses are 1 < α ≤ 2 and −1 ≤ x ≤ 1.",
+    "nonvacuity": "Each of the three degrees admits, for example, α=3/2 and x=0, and each has the full α and x intervals.",
+    "preparer": "site-publication-fa3fd10c49e82d9ab26cf463606ec47544da3a67",
+    "reviewer": "site-review-GCmwywT7wK8fZRBanTZAuFMSRnLojZyo0JsOO4MEKbs",
+    "source_sha256": "cf5aac1e57d53f9cfc5bd9bc6d9cc4ffa47bb78926a0140b180cddea5cd6fcde",
+    "target_digest": "767c709ae911fc594a9eb11c90c8938b4bf405fe20946cd752e0f16bba552d9d"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "J. A. D. Miuran Dencil"
+    ],
+    "locator": "§24, Conjecture 24.1 (Odd-degree endpoint minimum), p. 42, restricted to n = 67, 69 or 71. See §1.4, equation (1.1), and §§5 and 19 for the coefficients and sign polynomial.",
+    "path": "README.md",
+    "prior_credit": "Dencil posed the all-odd-degree conjecture in §24. His Theorem 23.1 proves endpoint contact at the threshold for each odd degree. TrureTuring proves the full comparison for degrees 67, 69 and 71 using exact interval certificates in D5.S3.Analytic.Polynomial.DencilEndpointMinimum.odd_endpoint_minimum_67_to_71 at revision f7dd4bf063b4a6460155178b45e0a74951cffd26.",
+    "revision": "fa3fd10c49e82d9ab26cf463606ec47544da3a67",
+    "sha256": "cf5aac1e57d53f9cfc5bd9bc6d9cc4ffa47bb78926a0140b180cddea5cd6fcde"
+  },
+  "source_digest": "cf5aac1e57d53f9cfc5bd9bc6d9cc4ffa47bb78926a0140b180cddea5cd6fcde",
+  "sources": {
+    "README.md": {
+      "sha256": "cf5aac1e57d53f9cfc5bd9bc6d9cc4ffa47bb78926a0140b180cddea5cd6fcde"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Basic.Real.Basic\nimport Mathlib.RingTheory.Polynomial.Chebyshev\nimport Mathlib.RingTheory.Polynomial.Pochhammer\n\nopen Finset Polynomial\nopen scoped BigOperators\n\n/-- The coefficient of degree j in the terminating hypergeometric polynomial. -/\nnoncomputable def Dencil67To71.coeff (α : ℝ) (n j : ℕ) : ℝ :=\n  (ascPochhammer ℝ j).eval (-α) * (ascPochhammer ℝ j).eval (-(n : ℝ)) /\n    ((ascPochhammer ℝ j).eval (1 - α - n) * (j.factorial : ℝ))\n\n/-- The negative of the lag-k coefficient correlation for the translated polynomial. -/\nnoncomputable def Dencil67To71.beta (α : ℝ) (n k : ℕ) : ℝ :=\n  -(∑ j ∈ range (n - k), Dencil67To71.coeff α n (j + 1) *\n    Dencil67To71.coeff α n (j + 1 + k))\n\n/-- Dencil's sign polynomial, with lag k+1 multiplying the Chebyshev polynomial U_k. -/\nnoncomputable def Dencil67To71.signPolynomial (α : ℝ) (n : ℕ) : ℝ[X] :=\n  ∑ k ∈ range (n - 1),\n    C (((k : ℝ) + 1) * Dencil67To71.beta α n (k + 1)) * Polynomial.Chebyshev.U ℝ (k : ℤ)\n\n/-- Dencil's Conjecture 24.1 restricted to degrees 67, 69 and 71. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (n : ℕ) (α x : ℝ), (n = 67 ∨ n = 69 ∨ n = 71) →\n    1 < α → α ≤ 2 → -1 ≤ x → x ≤ 1 →\n    (Dencil67To71.signPolynomial α n).eval (-1) ≤ (Dencil67To71.signPolynomial α n).eval x\n",
+    "state": "preparing",
+    "target_digest": "767c709ae911fc594a9eb11c90c8938b4bf405fe20946cd752e0f16bba552d9d"
+  },
+  "target_id": "proposition"
+}
